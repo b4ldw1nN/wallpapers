@@ -15,6 +15,7 @@ const lbName = document.getElementById("lb-name");
 const lbDims = document.getElementById("lb-dims");
 const lbSize = document.getElementById("lb-size");
 const lbCat = document.getElementById("lb-cat");
+const lbTags = document.getElementById("lb-tags");
 const lbSwatch = document.getElementById("lb-swatch");
 const lbRaw = document.getElementById("lb-raw");
 const lbDl = document.getElementById("lb-dl");
@@ -35,7 +36,12 @@ function applyFilters() {
   filtered = allItems.filter((item) => {
     if (activeCat !== "all" && item.category !== activeCat) return false;
     if (!matchesRes(item)) return false;
-    if (q && !item.name.toLowerCase().includes(q)) return false;
+    if (q) {
+      const inName = item.name.toLowerCase().includes(q);
+      const inCat = item.category.toLowerCase().includes(q);
+      const inTags = (item.tags || []).some((t) => t.toLowerCase().includes(q));
+      if (!inName && !inCat && !inTags) return false;
+    }
     return true;
   });
   render();
@@ -75,6 +81,19 @@ function openLightbox(idx) {
   lbDims.textContent = `${item.width}×${item.height}`;
   lbSize.textContent = fmtSize(item.size);
   lbCat.textContent = item.category;
+  lbTags.innerHTML = "";
+  (item.tags || []).slice(0, 8).forEach((t) => {
+    const b = document.createElement("button");
+    b.className = "lb-tag";
+    b.textContent = `#${t}`;
+    b.addEventListener("click", () => {
+      query = t;
+      searchEl.value = t;
+      closeLightbox();
+      applyFilters();
+    });
+    lbTags.appendChild(b);
+  });
   lbSwatch.style.backgroundColor = item.color;
   lbRaw.href = item.file;
   lbDl.href = item.file;
