@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wallpapers — b4ldw1nN</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <h1>Wallpapers</h1>
+      <span id="count-badge" class="badge">0</span>
+    </div>
+
+    <div class="controls">
+      <div class="pill-group" id="cat-filters">
+        <button class="pill active" data-cat="all">All</button>
+        <button class="pill" data-cat="anime">Anime</button>
+        <button class="pill" data-cat="general">General</button>
+      </div>
+
+      <div class="pill-group" id="res-filters">
+        <button class="pill active" data-res="all">Any Size</button>
+        <button class="pill" data-res="4k">4K+</button>
+        <button class="pill" data-res="ultrawide">Ultrawide</button>
+        <button class="pill" data-res="portrait">Portrait</button>
+      </div>
+
+      <input id="search" type="search" placeholder="Search id or name…" autocomplete="off" />
+      <button id="shuffle-btn" class="icon-btn" title="Shuffle order">Shuffle</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="grid" class="masonry"></div>
+    <p id="empty" class="empty hidden">No wallpapers match your filter.</p>
+  </main>
+
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <button id="lb-close" class="lb-nav lb-close" title="Close (Esc)">✕</button>
+    <button id="lb-prev" class="lb-nav lb-prev" title="Previous (←)">‹</button>
+    <button id="lb-next" class="lb-nav lb-next" title="Next (→)">›</button>
+
+    <div class="lb-stage">
+      <img id="lb-img" alt="" />
+    </div>
+
+    <div class="lb-bar">
+      <div class="lb-meta">
+        <span id="lb-swatch" class="swatch"></span>
+        <strong id="lb-name"></strong>
+        <span id="lb-dims" class="muted"></span>
+        <span id="lb-size" class="muted"></span>
+        <span id="lb-cat" class="badge"></span>
+      </div>
+      <div class="lb-actions">
+        <a id="lb-raw" class="btn secondary" target="_blank" rel="noopener">Open Raw</a>
+        <a id="lb-dl" class="btn primary" download>Download</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
