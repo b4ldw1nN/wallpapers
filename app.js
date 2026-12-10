@@ -88,18 +88,18 @@ function closeLightbox() {
   currentIdx = -1;
 }
 
-document.querySelectorAll("#cat-filters .pill").forEach((btn) => {
+document.querySelectorAll("#cat-filters .tab").forEach((btn) => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll("#cat-filters .pill").forEach((b) => b.classList.remove("active"));
+    document.querySelectorAll("#cat-filters .tab").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     activeCat = btn.dataset.cat;
     applyFilters();
   });
 });
 
-document.querySelectorAll("#res-filters .pill").forEach((btn) => {
+document.querySelectorAll("#res-filters .tab").forEach((btn) => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll("#res-filters .pill").forEach((b) => b.classList.remove("active"));
+    document.querySelectorAll("#res-filters .tab").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     activeRes = btn.dataset.res;
     applyFilters();
@@ -127,6 +127,11 @@ lightbox.addEventListener("click", (e) => {
 });
 
 document.addEventListener("keydown", (e) => {
+  if (e.key === "/" && document.activeElement !== searchEl && lightbox.classList.contains("hidden")) {
+    e.preventDefault();
+    searchEl.focus();
+    return;
+  }
   if (lightbox.classList.contains("hidden")) return;
   if (e.key === "Escape") closeLightbox();
   if (e.key === "ArrowLeft") openLightbox((currentIdx - 1 + filtered.length) % filtered.length);
