@@ -1,5 +1,5 @@
 {
-  "count": 144,
+  "count": 146,
   "items": [
     {
       "name": "wallhaven-281d5y",
@@ -3351,6 +3351,56 @@
         "#999999",
         "#663399",
         "#996633"
+      ]
+    },
+    {
+      "name": "wallhaven-5y6xk9",
+      "category": "general",
+      "file": "wallpapers/general/wallhaven-5y6xk9.jpg",
+      "thumb": "thumbs/general/wallhaven-5y6xk9.webp",
+      "width": 3840,
+      "height": 2160,
+      "aspect": "landscape",
+      "size": 723317,
+      "color": "#1c2321",
+      "tags": [
+        "video games",
+        "Death Stranding",
+        "Kojima Productions",
+        "Hideo Kojima",
+        "Sam Porter Bridges"
+      ],
+      "colors": [
+        "#000000",
+        "#424153",
+        "#996633",
+        "#999999",
+        "#663300"
+      ]
+    },
+    {
+      "name": "wallhaven-6l782q",
+      "category": "general",
+      "file": "wallpapers/general/wallhaven-6l782q.jpg",
+      "thumb": "thumbs/general/wallhaven-6l782q.webp",
+      "width": 3840,
+      "height": 2160,
+      "aspect": "landscape",
+      "size": 425445,
+      "color": "#495754",
+      "tags": [
+        "video games",
+        "Death Stranding",
+        "Kojima Productions",
+        "Hideo Kojima",
+        "Sam Porter Bridges"
+      ],
+      "colors": [
+        "#424153",
+        "#999999",
+        "#000000",
+        "#cccccc",
+        "#abbcda"
       ]
     },
     {
